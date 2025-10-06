@@ -2478,7 +2478,11 @@ export class UI {
 			});
 
 			ui.chat.showExpanded(creature);
-			ui.game.grid.showMovementRange(creature);
+			// Don't show movement range if an ability is selected (reduces visual bloat)
+			const hasAbilitySelected = ui.game.activeCreature?.abilities?.some(a => a.used);
+			if (!hasAbilitySelected) {
+				ui.game.grid.showMovementRange(creature);
+			}
 			ui.queue.xray(creature.id);
 		});
 

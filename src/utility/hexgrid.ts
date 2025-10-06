@@ -1476,6 +1476,7 @@ export class HexGrid {
 
 	showMovementRange(creature) {
 		const hexes = this.findCreatureMovementHexes(creature);
+		const isInactive = creature.id !== this.game.activeCreature?.id;
 
 		// Block all hexes
 		this.forEachHex((hex) => {
@@ -1484,7 +1485,12 @@ export class HexGrid {
 
 		// Set reachable the given hexes
 		hexes.forEach((hex) => {
-			hex.setReachable();
+			if (isInactive) {
+				// Show smaller outlined hexagons for inactive units
+				hex.overlayVisualState('inactive_movement h_player' + creature.team);
+			} else {
+				hex.setReachable();
+			}
 		});
 	}
 
