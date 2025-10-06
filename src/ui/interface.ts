@@ -1134,6 +1134,10 @@ export class UI {
 
 						// Bind button
 						this.materializeButton.click = () => {
+							// Prevent double-click causing frozen state
+							if (activeCreature.abilities[3].used) {
+								return;
+							}
 							this.materializeToggled = false;
 							this.selectAbility(3);
 							this.closeDash();
