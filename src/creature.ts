@@ -396,7 +396,8 @@ export class Creature {
 		game.grid.orderCreatureZ();
 		game.grid.fadeOutTempCreature();
 
-		this.creatureSprite.setAlpha(1, 500);
+		// Materialization fade-in: one second per hexagon occupied
+		this.creatureSprite.setAlpha(1, this.size * 1000);
 
 		// Reveal and position health indicator
 		this.updateHealth();
